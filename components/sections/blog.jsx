@@ -10,35 +10,8 @@ import ScrollReveal from "@/components/animations/scroll-reveal";
 import HoverCard from "@/components/animations/hover-card";
 import StaggeredChildren from "@/components/animations/staggered-children";
 
-// Sample blog data - in a real app, this would come from a database
-const blogData = [{
-  id: 1,
-  title: "Building Performant React Applications",
-  excerpt: "Learn how to optimize your React applications for better performance and user experience.",
-  image: "/projects/React.jpg",
-  date: "Mar 15, 2023",
-  readTime: "8 min read",
-  tags: ["React", "Performance", "Web Development"],
-  slug: "building-performant-react-applications"
-}, {
-  id: 2,
-  title: "Getting Started with Next.js and TypeScript",
-  excerpt: "A comprehensive guide to setting up a new project with Next.js and TypeScript.",
-  image: "/projects/TypeScript.jpg",
-  date: "Feb 22, 2023",
-  readTime: "10 min read",
-  tags: ["Next.js", "TypeScript", "Tutorial"],
-  slug: "getting-started-with-nextjs-and-typescript"
-}, {
-  id: 3,
-  title: "MongoDB Best Practices for Node.js Developers",
-  excerpt: "Learn how to effectively use MongoDB in your Node.js applications with these best practices.",
-  image: "/projects/MongoDb.jpg",
-  date: "Jan 10, 2023",
-  readTime: "12 min read",
-  tags: ["MongoDB", "Node.js", "Database"],
-  slug: "mongodb-best-practices-for-nodejs-developers"
-}];
+import { blogPosts } from "@/lib/blog-data";
+const blogData = blogPosts.slice(0, 3);
 export default function Blog() {
   return <section id="blog" className="container py-24 scroll-mt-16">
       <ScrollReveal className="space-y-12">

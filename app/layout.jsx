@@ -6,7 +6,6 @@ import { Toaster } from "@/components/ui/toaster";
 import SmoothScroll from "@/components/smooth-scroll";
 import Layout from "@/components/layout";
 import SplashCursor from "@/components/animations/splash-cursor";
-import { CursorProvider } from "@/components/animations/cursor-context";
 const inter = Inter({
   subsets: ["latin"]
 });
@@ -20,15 +19,18 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://rishabluthra.dev",
     title: "Devendra Selokar | Full Stack Developer",
     description: "Full Stack Developer specializing in React, Next.js, Node.js, and MongoDB",
-    siteName: "Rishabh Luthra Portfolio"
+    siteName: "Devendra Selokar Portfolio"
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rishabh Luthra | Full Stack Developer",
+    title: "Devendra Selokar | Full Stack Developer",
     description: "Full Stack Developer specializing in React, Next.js, Node.js, and MongoDB"
+  },
+  // Lives in public/ because app/icon.svg breaks the build when the project path contains an apostrophe
+  icons: {
+    icon: "/icon.svg"
   },
   generator: 'v0.dev'
 };
@@ -38,7 +40,6 @@ export default function RootLayout({
   return <html lang="en" suppressHydrationWarning>
       <body className={inter.className} suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <CursorProvider>
             <Layout>
               <Navbar />
               {children}
@@ -46,9 +47,7 @@ export default function RootLayout({
               <SmoothScroll />
               <SplashCursor />
             </Layout>
-          </CursorProvider>
         </ThemeProvider>
       </body>
     </html>;
 }
-import './globals.css';

@@ -12,11 +12,11 @@ export default function Footer() {
     label: "Email"
   }, {
     icon: <Linkedin className="h-5 w-5" />,
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/in/devendra-selokar-588765250/",
     label: "LinkedIn"
   }, {
     icon: <Github className="h-5 w-5" />,
-    href: "https://github.com",
+    href: "https://github.com/devendraSelokar05",
     label: "GitHub"
   }
 ];
@@ -83,7 +83,7 @@ export default function Footer() {
               scale: 0.9
             }}>
                   <Button variant="ghost" size="icon" asChild className="hover:text-primary hover:bg-primary/10">
-                    <Link href={link.href} aria-label={link.label}>
+                    <Link href={link.href} aria-label={link.label} target={link.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer">
                       {link.icon}
                     </Link>
                   </Button>
@@ -174,7 +174,7 @@ export default function Footer() {
         delay: 0.6
       }}>
           <p className="text-sm text-muted-foreground">© {currentYear} Devendra Selokar. All Rights Reserved.</p>
-          <p className="text-sm text-muted-foreground">Built with Next.js, TypeScript & Tailwind CSS</p>
+          <p className="text-sm text-muted-foreground">Built with Next.js, React & Tailwind CSS</p>
         </motion.div>
       </div>
     </motion.footer>;

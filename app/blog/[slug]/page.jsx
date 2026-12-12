@@ -1,9 +1,16 @@
+import { notFound } from "next/navigation";
 import { BlogPostPageClient } from "./BlogPostPageClient";
-import { blogData } from "./blogData";
+import { blogPosts, getBlogPost } from "@/lib/blog-data";
+export function generateStaticParams() {
+  return blogPosts.map(post => ({
+    slug: post.slug
+  }));
+}
 export async function generateMetadata({
   params
 }) {
-  const post = blogData.find(post => post.slug === params.slug);
+  const { slug } = await params;
+  const post = getBlogPost(slug);
   if (!post) {
     return {
       title: "Post Not Found",
@@ -11,19 +18,22 @@ export async function generateMetadata({
     };
   }
   return {
-    title: `${post.title} | Rishabh Luthra's Blog`,
+    title: `${post.title} | Devendra Selokar's Blog`,
     description: post.excerpt,
     openGraph: {
       title: post.title,
       description: post.excerpt,
       type: "article",
       publishedTime: post.date,
-      authors: ["Rishabh Luthra"]
+      authors: ["Devendra Selokar"]
     }
   };
 }
-export default function BlogPostPage({
+export default async function BlogPostPage({
   params
 }) {
-  return <BlogPostPageClient params={params} />;
+  const { slug } = await params;
+  const post = getBlogPost(slug);
+  if (!post) notFound();
+  return <BlogPostPageClient post={post} />;
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Download, Eye } from "lucide-react";
@@ -9,7 +8,7 @@ export function ResumePageClient() {
   const handleDownload = () => {
     // Create a link element and trigger download
     const link = document.createElement("a");
-    link.href = "/resume-image.png";
+    link.href = "/resume.pdf";
     link.download = "Devendra_Selokar_Resume.pdf";
     document.body.appendChild(link);
     link.click();
@@ -84,10 +83,12 @@ export function ResumePageClient() {
         duration: 0.5,
         delay: 0.2
       }}>
-          {/* Resume Image */}
-          <div className="relative w-full">
-            <Image src="" alt="Devendra Selokar Resume" width={800} height={1000} className="w-full h-auto object-contain" priority />
-          </div>
+          {/* Resume PDF (add the file at public/resume.pdf) */}
+          <object data="/resume.pdf" type="application/pdf" title="Devendra Selokar Resume" className="w-full h-[80vh] min-h-[500px]">
+            <p className="p-6 text-center text-sm text-muted-foreground">
+              Resume preview is not available. <a href="/resume.pdf" className="text-primary underline">Open the PDF</a>
+            </p>
+          </object>
         </motion.div>
 
         {/* Mobile-friendly text version */}

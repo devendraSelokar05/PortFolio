@@ -12,10 +12,8 @@ export default function Hero() {
   return <section className="container py-24 md:py-32 flex flex-col md:flex-row items-center gap-8">
       <div className="flex-1 space-y-6">
         <motion.div initial={{
-        opacity: 0,
         y: 20
       }} animate={{
-        opacity: 1,
         y: 0
       }} transition={{
         duration: 0.5
@@ -29,9 +27,9 @@ export default function Hero() {
         </motion.div>
 
         <motion.p className="text-muted-foreground max-w-md" initial={{
-        opacity: 0
+        y: 10
       }} animate={{
-        opacity: 1
+        y: 0
       }} transition={{
         duration: 0.5,
         delay: 0.2
@@ -106,10 +104,10 @@ export default function Hero() {
       }}>
           <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/20 to-purple-500/20 animate-pulse" />
           <div className="absolute inset-2 rounded-full overflow-hidden border-4 border-primary">
-            <Image src="/projects/portfolio.png" alt="Devendra Selokar" fill className="object-contain" priority />
+            <Image src="/projects/portfolio.webp" alt="Devendra Selokar" fill className="object-contain" priority />
           </div>
           <motion.div className="absolute inset-0 border-4 border-primary rounded-full" animate={{
-          boxShadow: ["0 0 0 0 rgba(var(--primary), 0.2)", "0 0 0 20px rgba(var(--primary), 0)"]
+          boxShadow: ["0 0 0 0 hsl(var(--primary) / 0.2)", "0 0 0 20px hsl(var(--primary) / 0)"]
         }} transition={{
           repeat: Number.POSITIVE_INFINITY,
           duration: 2,

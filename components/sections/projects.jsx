@@ -23,7 +23,7 @@ const projectsData = [
     title: "Zotto — Sanitary Pad E-Commerce Platform",
     description:
       "A pincode-based sanitary pad delivery platform with role-based panels for SuperAdmin, Branch Admin, and Delivery Boy — from inventory to doorstep.",
-    image: "/projects/zotto.png",
+    image: "/projects/zotto.webp",
     tags: ["Node.js", "MongoDB", "Redux"],
     demoLink: "https://zotto.in/",
     category: ["Backend"],
@@ -33,7 +33,7 @@ const projectsData = [
     title: "Dukaanse — Grocery Delivery Platform",
     description:
       "DukaanSe is a hyperlocal grocery platform that helps nearby stores take their businesses online while allowing customers to shop from local stores with home delivery or self-pickup. It features a Gullak Coins rewards system with signup, order-completion, and referral-based rewards, along with coin-based discounts for self-pickup orders. The platform also includes a two-way referral system, allowing customers to refer shops and friends, while shopkeepers can refer customers and other shops. Shopkeepers can earn coins through successful referrals and distribute them to customers as bonuses, creating a rewarding local shopping ecosystem.",
-    image: "/projects/dukaanse.png",
+    image: "/projects/dukaanse.webp",
     tags: ["Full Stack", "Backend", "React", "Node.js", "MongoDB", "Redux"],
     demoLink: "https://www.dukaanseindia.com/",
     appLink: [
@@ -56,7 +56,7 @@ const projectsData = [
     // Behtar: image download karke public/projects/taxi.png me rakho
     // aur yahan "/projects/taxi.png" use karo.
     image:
-      "https://play-lh.googleusercontent.com/b5EtQitWn897QEGp4KVDRk5UKPj6MN17L3WmasPlCqZrOQjGXcZeeYJSLMCnKivQifFKbYISF9UeuSfdSOXAEg=w5120-h2880-rw",
+      "https://play-lh.googleusercontent.com/b5EtQitWn897QEGp4KVDRk5UKPj6MN17L3WmasPlCqZrOQjGXcZeeYJSLMCnKivQifFKbYISF9UeuSfdSOXAEg=w1200-h675-rw",
     tags: ["Backend", "Node.js", "Express", "MongoDB"],
     demoLink: "https://taxi.technokrate.com/",
     appLink: [

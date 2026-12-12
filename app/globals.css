@@ -101,6 +101,12 @@ html {
   @apply font-mono text-sm;
 }
 
+/* The typography plugin wraps inline code in literal backticks; hide them */
+.prose code::before,
+.prose code::after {
+  content: none;
+}
+
 .prose a {
   @apply text-primary hover:underline;
 }
@@ -128,13 +134,13 @@ html {
 
 @keyframes pulse-border {
   0% {
-    box-shadow: 0 0 0 0 rgba(var(--primary), 0.7);
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.7);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(var(--primary), 0);
+    box-shadow: 0 0 0 10px hsl(var(--primary) / 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(var(--primary), 0);
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0);
   }
 }
 
@@ -156,12 +162,10 @@ html {
 html,
 body {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip; /* clip, not hidden: hidden makes a scroll container and breaks the sticky navbar */
 }
 
-/* Optimize animations for performance */
 * {
-  backface-visibility: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -176,11 +180,8 @@ body {
   }
 }
 
-/* Improve performance by using hardware acceleration for animations */
-.motion-safe {
-  transform: translateZ(0);
-  will-change: transform, opacity;
-}
+/* No permanent will-change/translateZ here: forcing a GPU layer on every animated wrapper made mobile rendering slow.
+   framer-motion promotes elements only while they animate. */
 
 /* Reduce animation for users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {

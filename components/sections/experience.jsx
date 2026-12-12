@@ -153,9 +153,9 @@ export default function Experience() {
                     <CardContent className="space-y-4">
                       <p>{job.description}</p>
                       <div>
-                        <h4 className="font-medium mb-2">
+                        <h3 className="font-medium mb-2">
                           Key Responsibilities:
-                        </h4>
+                        </h3>
                         <ul className="list-disc pl-5 space-y-1">
                           {job.responsibilities.map((responsibility, i) => (
                             <motion.li

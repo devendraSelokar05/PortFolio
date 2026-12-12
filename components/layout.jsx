@@ -6,5 +6,5 @@
 export default function Layout({
   children
 }) {
-  return <div className="max-w-[100vw] overflow-x-hidden">{children}</div>;
+  return <div className="max-w-[100vw] overflow-x-clip">{children}</div>;
 }

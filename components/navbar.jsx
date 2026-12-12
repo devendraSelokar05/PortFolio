@@ -32,7 +32,8 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  // "#" = top of page (Hero), otherwise "#<section-id>"
+  const [activeSection, setActiveSection] = useState("#");
 
   // Handle scroll events
   useEffect(() => {
@@ -42,15 +43,16 @@ export default function Navbar() {
       // Determine active section based on scroll position
       const sections = document.querySelectorAll("section[id]");
       const scrollPosition = window.scrollY + 100; // Offset
-
+      let current = "#";
       sections.forEach(section => {
         const sectionTop = section.offsetTop;
         const sectionHeight = section.clientHeight;
         const sectionId = section.getAttribute("id");
         if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight && sectionId) {
-          setActiveSection(`#${sectionId}`);
+          current = `#${sectionId}`;
         }
       });
+      setActiveSection(current);
     };
     window.addEventListener("scroll", handleScroll);
     handleScroll(); // Initial check
@@ -59,24 +61,21 @@ export default function Navbar() {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
+  const isActive = path => pathname === "/" && activeSection === path.slice(1);
   const handleNavClick = (e, path) => {
-    e.preventDefault();
+    setMobileMenuOpen(false);
+    // Off the home page, let <Link> navigate to "/#id" normally
+    if (pathname !== "/") return;
     const targetId = path.split("#")[1];
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
+    const targetElement = targetId ? document.getElementById(targetId) : null;
+    if (!targetId || targetElement) {
+      e.preventDefault();
       window.scrollTo({
-        top: targetElement.offsetTop - 80,
+        top: targetElement ? targetElement.offsetTop - 80 : 0,
         // Offset for navbar
         behavior: "smooth"
       });
-
-      // Update active section
       setActiveSection(`#${targetId}`);
-
-      // Close mobile menu if open
-      if (mobileMenuOpen) {
-        setMobileMenuOpen(false);
-      }
     }
   };
   return <motion.header className={cn("sticky top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-all duration-200", scrolled ? "bg-background/95 shadow-sm" : "bg-background/50")} initial={{
@@ -114,9 +113,9 @@ export default function Navbar() {
           duration: 0.3,
           delay: index * 0.1
         }}>
-              <Link href={item.path} className={cn("text-sm font-medium transition-colors hover:text-primary relative py-2", activeSection === item.path.split("#")[1] || activeSection === "" && item.path === "/#" ? "text-primary" : "text-muted-foreground")} onClick={e => handleNavClick(e, item.path)}>
+              <Link href={item.path} className={cn("text-sm font-medium transition-colors hover:text-primary relative py-2", isActive(item.path) ? "text-primary" : "text-muted-foreground")} onClick={e => handleNavClick(e, item.path)}>
                 {item.name}
-                {(activeSection === item.path.split("#")[1] || activeSection === "" && item.path === "/#") && <motion.div className="absolute bottom-0 left-0 h-0.5 w-full bg-primary" layoutId="navbar-indicator" transition={{
+                {isActive(item.path) && <motion.div className="absolute bottom-0 left-0 h-0.5 w-full bg-primary" layoutId="navbar-indicator" transition={{
               type: "spring",
               duration: 0.5
             }} />}
@@ -131,7 +130,7 @@ export default function Navbar() {
           <motion.div whileTap={{
           scale: 0.9
         }}>
-            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            <Button variant="ghost" size="icon" className="md:hidden" aria-expanded={mobileMenuOpen} aria-controls="mobile-nav" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
               <AnimatePresence mode="wait">
                 {mobileMenuOpen ? <motion.div key="close" initial={{
                 rotate: -90,
@@ -169,7 +168,7 @@ export default function Navbar() {
 
       {/* Mobile navigation */}
       <AnimatePresence>
-        {mobileMenuOpen && <motion.div className="md:hidden" initial={{
+        {mobileMenuOpen && <motion.div id="mobile-nav" className="md:hidden" initial={{
         opacity: 0,
         height: 0
       }} animate={{
@@ -192,7 +191,7 @@ export default function Navbar() {
             duration: 0.2,
             delay: index * 0.05
           }}>
-                  <Link href={item.path} className={cn("text-sm font-medium transition-colors hover:text-primary block py-2", activeSection === item.path.split("#")[1] || activeSection === "" && item.path === "/#" ? "text-primary" : "text-muted-foreground")} onClick={e => handleNavClick(e, item.path)}>
+                  <Link href={item.path} className={cn("text-sm font-medium transition-colors hover:text-primary block py-2", isActive(item.path) ? "text-primary" : "text-muted-foreground")} onClick={e => handleNavClick(e, item.path)}>
                     {item.name}
                   </Link>
                 </motion.div>)}

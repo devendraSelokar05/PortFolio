@@ -3,7 +3,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
 import ScrollReveal from "@/components/animations/scroll-reveal";
 import HoverCard from "@/components/animations/hover-card";
 
@@ -120,8 +119,7 @@ export default function Skills() {
                           <span className="font-medium">{skill.name}</span>
                           <span className="text-sm text-muted-foreground">{skill.level}%</span>
                         </div>
-                        <div className="relative">
-                          <Progress value={0} className="h-2" />
+                        <div className="relative h-2 w-full overflow-hidden rounded-full bg-secondary" role="progressbar" aria-label={`${skill.name} proficiency`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={skill.level}>
                           <motion.div className="absolute top-0 left-0 h-2 bg-primary rounded-full" initial={{
                       width: "0%"
                     }} whileInView={{

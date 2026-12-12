@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
-import { motion, useAnimate } from "framer-motion";
 import dynamic from "next/dynamic";
 
 // Import the Hero section normally since it's the first visible component
@@ -33,19 +31,7 @@ const Footer = dynamic(() => import("@/components/sections/footer"), {
   ssr: true
 });
 export default function Home() {
-  const [scope, animate] = useAnimate();
-
-  // Simplified page load animation
-  useEffect(() => {
-    animate(scope.current, {
-      opacity: 1
-    }, {
-      duration: 0.3
-    });
-  }, [animate, scope]);
-  return <motion.main ref={scope} className="min-h-screen overflow-x-hidden" initial={{
-    opacity: 0
-  }}>
+  return <main className="min-h-screen overflow-x-hidden">
       <Hero />
       <About />
       <Projects />
@@ -55,5 +41,5 @@ export default function Home() {
       <Blog />
       <Contact />
       <Footer />
-    </motion.main>;
+    </main>;
 }

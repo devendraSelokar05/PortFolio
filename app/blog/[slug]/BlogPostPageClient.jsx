@@ -1,19 +1,13 @@
 "use client";
 
-import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar, Clock, ArrowLeft } from "lucide-react";
-import { blogData } from "./blogData";
 export function BlogPostPageClient({
-  params
+  post
 }) {
-  const post = blogData.find(post => post.slug === params.slug);
-  if (!post) {
-    notFound();
-  }
   return <main className="container py-12">
       <div className="max-w-3xl mx-auto">
         <Button variant="ghost" asChild className="mb-6">
