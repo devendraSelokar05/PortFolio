@@ -11,10 +11,10 @@ import HoverCard from "@/components/animations/hover-card";
 const skillsData = {
   frontend: [{
     name: "React",
-    level: 95
+    level: 90
   }, {
     name: "Next.js",
-    level: 90
+    level: 75
   }, {
     name: "Tailwind CSS",
     level: 90
@@ -38,14 +38,14 @@ const skillsData = {
     name: "REST API Design",
     level: 85
   }, 
-  {
-    name: "GraphQL",
-    level: 70
-  }
+  // {
+  //   name: "GraphQL",
+  //   level: 70
+  // }
 ],
   tools: [{
     name: "Git & GitHub",
-    level: 90
+    level: 80
   }, {
     name: "Docker",
     level: 75
@@ -55,10 +55,12 @@ const skillsData = {
   }, {
     name: "CI/CD",
     level: 80
-  }, {
-    name: "Jest",
-    level: 75
-  }]
+  }, 
+  // {
+  //   name: "Jest",
+  //   level: 75
+  // }
+]
 };
 export default function Skills() {
   const categories = [{

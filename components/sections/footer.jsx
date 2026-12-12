@@ -18,11 +18,8 @@ export default function Footer() {
     icon: <Github className="h-5 w-5" />,
     href: "https://github.com",
     label: "GitHub"
-  }, {
-    icon: <Twitter className="h-5 w-5" />,
-    href: "https://twitter.com",
-    label: "Twitter"
-  }];
+  }
+];
   const navLinks = [{
     name: "Home",
     href: "/#"
@@ -64,7 +61,7 @@ export default function Footer() {
         }} transition={{
           duration: 0.5
         }}>
-            <h3 className="text-lg font-semibold">Rishabh Luthra</h3>
+            <h3 className="text-lg font-semibold">Devendra Selokar</h3>
             <p className="text-muted-foreground">
               Full Stack Developer specializing in building exceptional digital experiences.
             </p>
@@ -176,7 +173,7 @@ export default function Footer() {
         duration: 0.5,
         delay: 0.6
       }}>
-          <p className="text-sm text-muted-foreground">© {currentYear} Rishabh Luthra. All Rights Reserved.</p>
+          <p className="text-sm text-muted-foreground">© {currentYear} Devendra Selokar. All Rights Reserved.</p>
           <p className="text-sm text-muted-foreground">Built with Next.js, TypeScript & Tailwind CSS</p>
         </motion.div>
       </div>

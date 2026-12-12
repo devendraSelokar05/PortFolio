@@ -128,7 +128,7 @@ export default function About() {
         }} transition={{
           duration: 0.3
         }}>
-            <Image src="/placeholder.svg?height=600&width=600" alt="About Devendra Selokar" fill className="object-cover" />
+            {/* <Image src="/placeholder.svg?height=600&width=600" alt="About Devendra Selokar" fill className="object-cover" />
             <motion.div className="absolute inset-0 bg-gradient-to-tr from-primary/30 to-transparent" initial={{
             opacity: 0
           }} whileInView={{
@@ -138,7 +138,7 @@ export default function About() {
           }} transition={{
             duration: 0.5,
             delay: 0.2
-          }} />
+          }} /> */}
           </motion.div>
         </ScrollReveal>
       </div>

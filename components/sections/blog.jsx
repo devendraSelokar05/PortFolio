@@ -24,7 +24,7 @@ const blogData = [{
   id: 2,
   title: "Getting Started with Next.js and TypeScript",
   excerpt: "A comprehensive guide to setting up a new project with Next.js and TypeScript.",
-  image: "/projects/typeScript.jpg",
+  image: "/projects/TypeScript.jpg",
   date: "Feb 22, 2023",
   readTime: "10 min read",
   tags: ["Next.js", "TypeScript", "Tutorial"],
